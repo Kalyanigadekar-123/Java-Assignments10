@@ -1,0 +1,301 @@
+
+		PART A – THEORY QUESTIONS
+
+Q1)Difference between deep copy and shallow copy.
+
+Ans:-1. Shallow Copy:-
+-A shallow copy copies the object, but references of nested objects are shared
+-Primitive values ? copied
+-Object references ? not copied (same memory location)
+-Changes in one object may affect the other.
+-Example:
+class Address {
+    String city;
+}
+class Student {
+    String name;
+    Address address;
+}
+-If we copy Student using shallow copy:
+-Both students will share the same Address object.
+-If we change city in one student ? it changes for the other too.
+
+2. Deep Copy
+-A deep copy copies the object along with all nested objects.
+-Primitive values ? copied
+-Object references ? new objects created
+
+
+Q2)What are varargs in Java?
+
+Ans:-Varargs allows a method to accept variable number of arguments of the same type.
+-Instead of passing fixed number of parameters, you can pass zero, one, or many values.
+-Syntax:-returnType methodName(datatype... variableName)
+-Rules:-1)Only one varargs parameter is allowed in a method.
+2)Varargs must be the last parameter in the method.
+-Ex:-class SumExample {
+    static int sum(int... numbers) {
+        int total = 0;
+        for(int n : numbers) {
+            total += n;
+        }
+        return total;
+    }
+    public static void main(String[] args) {
+        System.out.println(sum(10, 20));
+        System.out.println(sum(5, 10, 15, 20));
+    }
+}
+
+Q3)What is autoboxing and unboxing?
+
+Ans:-1. Autoboxing:-
+-Autoboxing is the automatic conversion of a primitive data type into its corresponding wrapper class object.
+- Done automatically by the compiler.
+-Ex:-public class Test {
+    public static void main(String[] args) {
+        int a = 10;
+        Integer obj = a;   // Autoboxing (int ? Integer)
+        System.out.println(obj);
+    }
+}
+
+2)Unboxing
+-Unboxing is the automatic conversion of a wrapper class object into its corresponding primitive data type.
+EX:-public class Test {
+    public static void main(String[] args) {
+        Integer obj = 20;
+        int a = obj;   // Unboxing (Integer ? int)
+        System.out.println(a);
+    }
+}
+
+
+Q4)What are the differences between == and equals() for
+Strings?
+
+Ans:-1. == Operator
+-Compares references (memory address).
+-Checks whether two references point to the same object in memory.
+-Does not compare content.
+-Ex:public class Test {
+    public static void main(String[] args) {
+        String s1 = new String("Java");
+        String s2 = new String("Java");
+        System.out.println(s1 == s2);   // false
+    }
+}
+-Because s1 and s2 are two different objects in memory.
+
+2. equals() Method
+-Compares content (values) of the Strings.
+-Defined inside the String class.
+-Checks whether characters inside the Strings are equal.
+-Ex:public class Test {
+    public static void main(String[] args) {
+        String s1 = new String("Java");
+        String s2 = new String("Java");
+
+        System.out.println(s1.equals(s2));   // true
+    }
+}
+
+Q5)Explain String concatenation and interning.
+
+Ans:-1?)String Concatenation in Java
+-String concatenation means joining two or more Strings into a single String.
+Ex:-String s1 = "Hello";
+String s2 = "World";
+String result = s1 + " " + s2;
+System.out.println(result);
+
+2)String Interning in Java
+-String interning means storing only one copy of identical String literals in the String Constant Pool (SCP).
+-Ex:String s1 = new String("Java");
+String s2 = s1.intern();
+String s3 = "Java";
+System.out.println(s2 == s3);  // true
+
+
+		PART B – PROGRAMMING QUESTIONS
+
+Q1)Write a program to find second largest element in an array.
+
+Ans:-
+import java.util.Scanner;
+public class SecondLargest {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter number of elements:");
+        int n = sc.nextInt();
+
+        if (n < 2) {
+            System.out.println("Array must have at least 2 elements.");
+            return;
+        }
+        int[] arr = new int[n];
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+        int largest = Integer.MIN_VALUE;
+        int secondLargest = Integer.MIN_VALUE;
+
+        for (int i = 0; i < n; i++) {
+            if (arr[i] > largest) {
+                secondLargest = largest;
+                largest = arr[i];
+            }
+            else if (arr[i] > secondLargest && arr[i] != largest) {
+                secondLargest = arr[i];
+            }
+        }
+        if (secondLargest == Integer.MIN_VALUE) {
+            System.out.println("No second largest element found.");
+        } else {
+            System.out.println("Second Largest Element: " + secondLargest);
+        }
+        sc.close();
+    }
+}
+
+Q2)Write a program to sort an array in ascending order.
+
+Ans:-
+import java.util.Scanner;
+public class SortArray {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter number of elements:");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - 1 - i; j++) {
+
+                if (arr[j] > arr[j + 1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+        System.out.println("Array in Ascending Order:");
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+
+Q3)Write a program to sort an array in descending order.
+
+Ans:-
+import java.util.Scanner;
+public class SortDescending {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter number of elements:");
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+	}
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - 1 - i; j++) {
+
+                if (arr[j] < arr[j + 1]) {  
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+        System.out.println("Array in Descending Order:");
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}
+
+
+Q4)Write a program to rotate an array left by n positions.
+
+Ans:-
+import java.util.Scanner;
+public class LeftRotateArray {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter number of elements:");
+        int size = sc.nextInt();
+
+        int[] arr = new int[size];
+        System.out.println("Enter elements:");
+        for (int i = 0; i < size; i++) {
+            arr[i] = sc.nextInt();
+        }
+        System.out.println("Enter number of positions to rotate:");
+        int n = sc.nextInt();
+
+        n = n % size;  
+
+        int[] result = new int[size];
+        for (int i = 0; i < size - n; i++) {
+            result[i] = arr[i + n];
+        }
+        for (int i = 0; i < n; i++) {
+            result[size - n + i] = arr[i];
+        }
+        System.out.println("Array after left rotation:");
+        for (int num : result) {
+            System.out.print(num + " ");
+        }
+    }
+}
+
+Q5)Write a program to rotate an array right by n positions.
+
+Ans:-
+import java.util.Scanner;
+public class RightRotateArray {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter number of elements:");
+        int size = sc.nextInt();
+        int[] arr = new int[size];
+        System.out.println("Enter elements:");
+        for (int i = 0; i < size; i++) {
+            arr[i] = sc.nextInt();
+        }
+        System.out.println("Enter number of positions to rotate:");
+        int n = sc.nextInt();
+        n = n % size;   
+        int[] result = new int[size];
+
+        for (int i = 0; i < n; i++) {
+            result[i] = arr[size - n + i];
+        }
+        for (int i = 0; i < size - n; i++) {
+            result[n + i] = arr[i];
+        }
+        System.out.println("Array after right rotation:");
+        for (int num : result) {
+            System.out.print(num + " ");
+        }
+    }
+}
+
+
+
+
+
